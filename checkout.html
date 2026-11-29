@@ -349,6 +349,11 @@ footer {
         alert("Please select a bank.");
         return;
       }
+
+      if (!bankDetailsConfirmed) {
+        alert("Please review the bank details and click Done.");
+        return;
+      }
     
       const orderItems = cart.map(item => ({
         product_name: item.name,
@@ -437,12 +442,14 @@ footer {
     const cibcDetails = document.getElementById("cibcDetails");
     const bankDoneButton = document.getElementById("bankDoneButton");
     const bankDoneMessage = document.getElementById("bankDoneMessage");
-    
+
+    let bankDetailsConfirmed = false;    
     bankChoice.addEventListener("change", function () {
       scotiaDetails.hidden = this.value !== "Scotiabank";
       cibcDetails.hidden = this.value !== "CIBC";
     
       bankDoneMessage.hidden = true;
+      bankDetailsConfirmed = false;
     });
     
     bankDoneButton.addEventListener("click", function () {
@@ -450,7 +457,8 @@ footer {
         alert("Please choose a bank first.");
         return;
       }
-    
+
+      bankDetailsConfirmed = true;
       bankDoneMessage.hidden = false;
     });
   </script>
