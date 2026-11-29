@@ -447,7 +447,14 @@ footer {
         try {
           const { data: emailData, error: emailError } =
             await supabaseClient.functions.invoke("smart-api", {
-              body: { order_id: orderId }
+              body: {
+                order_id: orderId,
+                receipt: {
+                  file_name: receiptFile.name,
+                  content_type: receiptFile.type,
+                  file_data: receiptBase64
+                }
+              }
             });
     
           if (emailError || !emailData?.success) {
