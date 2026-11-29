@@ -235,7 +235,18 @@ footer {
   <script>
 
   const cart = JSON.parse(
-    localStorage.getItem("therapyPagesCart") || "[]"
+     localStorage.getItem("therapyPagesCart") || "[]"
+  );
+    
+    const BUSINESS_NAME = "Therapy Pages";
+
+    const SUPABASE_URL = "https://yvtkfclkxfurbadpssab.supabase.co";
+    
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cg-I94f1E7lJYQgsHYTyqw_Cmq-Xvja";
+    
+    const supabaseClient = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_PUBLISHABLE_KEY
   );
   
   function formatPrice(amount) {
@@ -299,7 +310,110 @@ footer {
   }
   
   renderCheckout();
-  
+
+    document.getElementById("checkoutForm").addEventListener("submit", async function(event) {
+
+      event.preventDefault();
+    
+      if (cart.length === 0) {
+        alert("Your cart is empty. Please add a book first.");
+        return;
+      }
+    
+      const customerName = document.getElementById("checkoutCustomerName").value.trim();
+      const customerPhone = document.getElementById("checkoutCustomerPhone").value.trim();
+      const customerEmail = document.getElementById("checkoutCustomerEmail").value.trim();
+    
+      const paymentChoice = document.querySelector(
+        'input[name="paymentMethod"]:checked'
+      );
+    
+      if (!paymentChoice) {
+        alert("Please select a payment method.");
+        return;
+      }
+    
+      const orderItems = cart.map(item => ({
+        product_name: item.name,
+        quantity: item.quantity
+      }));
+    
+      const button = document.querySelector("#checkoutForm button");
+    
+      button.disabled = true;
+      button.textContent = "Placing Order...";
+    
+      try {
+    
+        const { data, error } = await supabaseClient.rpc(
+          "create_website_order",
+          {
+            p_customer_name: customerName,
+            p_customer_phone: customerPhone,
+            p_customer_email: customerEmail,
+            p_payment_method: paymentChoice.value,
+            p_items: orderItems
+          }
+        );
+    
+        if (error) throw error;
+    
+        if (!data || !data.length) {
+          throw new Error("The order was not confirmed.");
+        }
+    
+        const orderId = data[0].order_id;
+        const invoiceNumber = data[0].invoice_number;
+    
+        let emailMessage = "Your order has been saved.";
+    
+        try {
+          const { error: emailError } =
+            await supabaseClient.functions.invoke("smart-api", {
+              body: { order_id: orderId }
+            });
+    
+          if (emailError || !emailData?.success) {
+            console.error("Email notification error:", emailError || emailData);
+            emailMessage = "Your order is saved. We will follow up regarding your confirmation email.";
+          } else {
+            emailMessage = "Your order confirmation email has been processed.";
+          }
+    
+        } catch (emailError) {
+          console.error("Email sending failed:", emailError);
+          emailMessage = "We will send your confirmation email shortly.";
+        }
+    
+        localStorage.removeItem("therapyPagesCart");
+    
+        document.querySelector(".checkout-card").innerHTML = `
+          <div style="text-align:center; padding:25px 10px;">
+            <h2>Thank You for Your Order! ♡</h2>
+            <p>Your order has been placed successfully.</p>
+            <h3>Invoice: ${invoiceNumber}</h3>
+            <p>${emailMessage}</p>
+            <p>We will contact you shortly to arrange the next steps.</p>
+            <a href="index.html" style="color:var(--deep-pink);">
+              Continue Shopping
+            </a>
+          </div>
+        `;
+    
+      } catch (error) {
+    
+        console.error("Checkout error:", error);
+    
+        alert(
+          "Sorry, we couldn't save your order. Please try again."
+        );
+    
+        button.disabled = false;
+        button.textContent = "Place Order";
+    
+      }
+    
+    });
   </script>
 
 </body>
