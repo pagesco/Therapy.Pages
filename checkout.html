@@ -450,6 +450,7 @@ footer {
             await supabaseClient.functions.invoke("smart-api", {
               body: {
                 order_id: orderId,
+                receipt_token: receiptToken,
                 receipt: {
                   file_name: receiptFile.name,
                   content_type: receiptFile.type,
