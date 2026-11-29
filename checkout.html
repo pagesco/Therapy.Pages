@@ -362,7 +362,6 @@ footer {
       const customerName = document.getElementById("checkoutCustomerName").value.trim();
       const customerPhone = document.getElementById("checkoutCustomerPhone").value.trim();
       const customerEmail = document.getElementById("checkoutCustomerEmail").value.trim();
-    
       const paymentChoice = document.getElementById("bankChoice");
 
       if (!paymentChoice || !paymentChoice.value) {
@@ -410,7 +409,7 @@ footer {
         let emailMessage = "Your order has been saved.";
     
         try {
-          const { error: emailError } =
+          const { data: emailData, error: emailError } =
             await supabaseClient.functions.invoke("smart-api", {
               body: { order_id: orderId }
             });
