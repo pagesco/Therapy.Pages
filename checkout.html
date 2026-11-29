@@ -217,6 +217,28 @@ footer {
       <p id="bankDoneMessage" hidden>
         Bank details confirmed. You can continue to the next step.
       </p>
+
+      
+      <div style="margin:20px 0;">
+        <h3>Proof of Payment</h3>
+      
+        <p>Please upload your bank transfer receipt or payment screenshot.</p>
+      
+        <label for="paymentReceipt">Upload Receipt:</label>
+      
+        <input
+          type="file"
+          id="paymentReceipt"
+          name="paymentReceipt"
+          accept="image/*,.pdf"
+          required
+          style="display:block; width:100%; margin-top:10px; padding:12px;"
+        >
+      
+        <p style="font-size:13px; color:#927d85;">
+          Accepted formats: Images or PDF.
+        </p>
+      </div>
     
       <button type="submit" class="btn">
         Place Order
@@ -243,9 +265,7 @@ footer {
       </a>
     </div>
 
-  </div>
-
-</main>
+  </main>
 
 <footer>
   Heal | Grow | Thrive ♡
