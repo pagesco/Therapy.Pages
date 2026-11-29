@@ -378,6 +378,42 @@ footer {
         product_name: item.name,
         quantity: item.quantity
       }));
+
+      const receiptFile = document.getElementById("paymentReceipt").files[0];
+      
+      if (!receiptFile) {
+        alert("Please upload your proof of payment.");
+        return;
+      }
+      
+      const allowedTypes = [
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+        "application/pdf"
+      ];
+      
+      if (!allowedTypes.includes(receiptFile.type)) {
+        alert("Please upload a JPG, PNG, WEBP or PDF receipt.");
+        return;
+      }
+      
+      if (receiptFile.size > 5 * 1024 * 1024) {
+        alert("Your receipt must be 5 MB or smaller.");
+        return;
+      }
+      
+      const receiptBase64 = await new Promise((resolve, reject) => {
+        const reader = new FileReader();
+      
+        reader.onload = () => {
+          resolve(reader.result.split(",")[1]);
+        };
+      
+        reader.onerror = () => reject(new Error("Could not read receipt."));
+      
+        reader.readAsDataURL(receiptFile);
+      });
     
       const button = document.querySelector("#checkoutForm button");
     
