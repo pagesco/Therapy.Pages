@@ -182,22 +182,41 @@ footer {
         required
       >
     
+     
       <h3>Payment Method</h3>
-    
-      <label>
-        <input type="radio" name="paymentMethod" value="Cash" required>
-        Cash
-      </label>
-    
-      <label>
-        <input type="radio" name="paymentMethod" value="Bank Transfer">
-        Bank Transfer
-      </label>
-    
-      <label>
-        <input type="radio" name="paymentMethod" value="Online Payment">
-        Online Payment
-      </label>
+      
+      <label for="bankChoice">Choose Your Bank:</label>
+      
+      <select id="bankChoice" name="paymentMethod" required
+        style="width:100%; padding:12px; margin:10px 0 15px; border:1px solid #e5cbd2; border-radius:8px;">
+        <option value="">Select a bank</option>
+        <option value="Scotiabank">Scotiabank</option>
+        <option value="CIBC">CIBC</option>
+      </select>
+      
+      <div id="scotiaDetails" hidden>
+        <h4>Scotiabank Details</h4>
+        <p>Account Name: YOUR ACCOUNT NAME</p>
+        <p>Account Number: YOUR ACCOUNT NUMBER</p>
+        <p>Branch: YOUR BRANCH</p>
+        <p>Account Type: YOUR ACCOUNT TYPE</p>
+      </div>
+      
+      <div id="cibcDetails" hidden>
+        <h4>CIBC Details</h4>
+        <p>Account Name: YOUR ACCOUNT NAME</p>
+        <p>Account Number: YOUR ACCOUNT NUMBER</p>
+        <p>Branch: YOUR BRANCH</p>
+        <p>Account Type: YOUR ACCOUNT TYPE</p>
+      </div>
+      
+      <button type="button" id="bankDoneButton" class="btn">
+        Done
+      </button>
+      
+      <p id="bankDoneMessage" hidden>
+        Bank details confirmed. You can continue to the next step.
+      </p>
     
       <button type="submit" class="btn">
         Place Order
@@ -324,12 +343,10 @@ footer {
       const customerPhone = document.getElementById("checkoutCustomerPhone").value.trim();
       const customerEmail = document.getElementById("checkoutCustomerEmail").value.trim();
     
-      const paymentChoice = document.querySelector(
-        'input[name="paymentMethod"]:checked'
-      );
-    
-      if (!paymentChoice) {
-        alert("Please select a payment method.");
+      const paymentChoice = document.getElementById("bankChoice");
+
+      if (!paymentChoice || !paymentChoice.value) {
+        alert("Please select a bank.");
         return;
       }
     
@@ -413,6 +430,28 @@ footer {
     
       }
     
+    });
+
+    const bankChoice = document.getElementById("bankChoice");
+    const scotiaDetails = document.getElementById("scotiaDetails");
+    const cibcDetails = document.getElementById("cibcDetails");
+    const bankDoneButton = document.getElementById("bankDoneButton");
+    const bankDoneMessage = document.getElementById("bankDoneMessage");
+    
+    bankChoice.addEventListener("change", function () {
+      scotiaDetails.hidden = this.value !== "Scotiabank";
+      cibcDetails.hidden = this.value !== "CIBC";
+    
+      bankDoneMessage.hidden = true;
+    });
+    
+    bankDoneButton.addEventListener("click", function () {
+      if (!bankChoice.value) {
+        alert("Please choose a bank first.");
+        return;
+      }
+    
+      bankDoneMessage.hidden = false;
     });
   </script>
 
