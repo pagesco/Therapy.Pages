@@ -439,8 +439,9 @@ footer {
           throw new Error("The order was not confirmed.");
         }
     
-        const orderId = data[0].order_id;
-        const invoiceNumber = data[0].invoice_number;
+       const orderId = data[0].order_id;
+       const invoiceNumber = data[0].invoice_number;
+       const receiptToken = data[0].receipt_token;
     
         let emailMessage = "Your order has been saved.";
     
