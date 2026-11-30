@@ -196,29 +196,20 @@ footer {
       
       <div id="scotiaDetails" hidden>
         <h4>Scotiabank Details</h4>
-        <p>Account Name: YOUR ACCOUNT NAME</p>
-        <p>Account Number: YOUR ACCOUNT NUMBER</p>
-        <p>Branch: YOUR BRANCH</p>
-        <p>Account Type: YOUR ACCOUNT TYPE</p>
+        <p>Account Name: Abbeygayle Haughton</p>
+        <p>Account Number: 000808136</p>
+        <p>Branch: 60145</p>
+        <p>Account Type: Saving</p>
       </div>
       
       <div id="cibcDetails" hidden>
         <h4>CIBC Details</h4>
-        <p>Account Name: YOUR ACCOUNT NAME</p>
-        <p>Account Number: YOUR ACCOUNT NUMBER</p>
-        <p>Branch: YOUR BRANCH</p>
-        <p>Account Type: YOUR ACCOUNT TYPE</p>
+        <p>Account Name: Abbeygayle Haughton</p>
+        <p>Account Number: 1002381202</p>
+        <p>Branch: King Street</p>
+        <p>Account Type: Chequing</p>
       </div>
-      
-      <button type="button" id="bankDoneButton" class="btn">
-        Done
-      </button>
-      
-      <p id="bankDoneMessage" hidden>
-        Bank details confirmed. You can continue to the next step.
-      </p>
-
-      
+        
       <div style="margin:20px 0;">
         <h3>Proof of Payment</h3>
       
@@ -369,11 +360,6 @@ footer {
         return;
       }
 
-      if (!bankDetailsConfirmed) {
-        alert("Please review the bank details and click Done.");
-        return;
-      }
-    
       const orderItems = cart.map(item => ({
         product_name: item.name,
         quantity: item.quantity
@@ -504,27 +490,13 @@ const button = document.querySelector('#checkoutForm button[type="submit"]');
     const bankChoice = document.getElementById("bankChoice");
     const scotiaDetails = document.getElementById("scotiaDetails");
     const cibcDetails = document.getElementById("cibcDetails");
-    const bankDoneButton = document.getElementById("bankDoneButton");
-    const bankDoneMessage = document.getElementById("bankDoneMessage");
-
-    let bankDetailsConfirmed = false;    
+    
+     
     bankChoice.addEventListener("change", function () {
-      scotiaDetails.hidden = this.value !== "Scotiabank";
-      cibcDetails.hidden = this.value !== "CIBC";
-    
-      bankDoneMessage.hidden = true;
-      bankDetailsConfirmed = false;
-    });
-    
-    bankDoneButton.addEventListener("click", function () {
-      if (!bankChoice.value) {
-        alert("Please choose a bank first.");
-        return;
-      }
-
-      bankDetailsConfirmed = true;
-      bankDoneMessage.hidden = false;
-    });
+      bankChoice.addEventListener("change", function () {
+        scotiaDetails.hidden = this.value !== "Scotiabank";
+        cibcDetails.hidden = this.value !== "CIBC";
+      });
   </script>
 
 </body>
