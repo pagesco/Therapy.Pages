@@ -431,11 +431,9 @@ footer {
     
         message.textContent = "";
     
-      } catch(error) {
-          message.textContent = "Could not update order: " + error.message;
-          selectElement.value = previousStatus;
-          selectElement.disabled = false;
-      }
+     } catch(error) {
+        message.textContent = "Could not load orders: " + error.message;
+    }
     }
     
     async function updateOrderStatus(orderId,newStatus,invoiceNumber,selectElement,previousStatus) {
@@ -457,8 +455,9 @@ footer {
         await loadOrders();
       } catch(error) {
         message.textContent = "Could not update order: " + error.message;
+        selectElement.value = previousStatus;
         selectElement.disabled = false;
-      }
+    }
     }
     
     async function updatePaymentStatus(orderId,newStatus,invoiceNumber,selectElement) {
