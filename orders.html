@@ -372,24 +372,28 @@ footer {
           const statusSelect = document.createElement("select");
           statusSelect.className = "field";
     
-          [
-            ["pending","Pending"],
-            ["confirmed","Confirmed"],
-            ["processing","Processing"],
-            ["ready","Ready"],
-            ["delivered","Delivered"],
-            ["cancelled","Cancelled"]
-          ].forEach(([value,label]) => {
-            const option = document.createElement("option");
-            option.value = value;
-            option.textContent = label;
-            statusSelect.appendChild(option);
-          });
+               [
+                  ["pending","Pending"],
+                  ["processing","Processing"],
+                  ["completed","Completed"],
+                  ["cancelled","Cancelled"]
+              ].forEach(([value,label]) => {
+                  const option = document.createElement("option");
+                  option.value = value;
+                  option.textContent = label;
+                  statusSelect.appendChild(option);
+              });
     
           statusSelect.value = order.order_status || "pending";
           statusSelect.addEventListener("change", () => {
-            updateOrderStatus(order.id,statusSelect.value,order.invoice_number,statusSelect);
-          });
+              updateOrderStatus(
+                order.id,
+                statusSelect.value,
+                order.invoice_number,
+                statusSelect,
+                order.order_status || "pending"
+            );
+        });
           statusCell.appendChild(statusSelect);
     
           const paymentCell = addCell(row,"");
@@ -428,19 +432,24 @@ footer {
         message.textContent = "";
     
       } catch(error) {
-        message.textContent = "Could not load orders: " + error.message;
+          message.textContent = "Could not update order: " + error.message;
+          selectElement.value = previousStatus;
+          selectElement.disabled = false;
       }
     }
     
-    async function updateOrderStatus(orderId,newStatus,invoiceNumber,selectElement) {
+    async function updateOrderStatus(orderId,newStatus,invoiceNumber,selectElement,previousStatus) {
       selectElement.disabled = true;
       message.textContent = "Updating order status...";
     
-      try {
-        const { error } = await supabaseClient
-          .from("orders")
-          .update({order_status:newStatus})
-          .eq("id",orderId);
+     try {
+    const { error } = await supabaseClient.rpc(
+        "update_order_status_with_stock",
+        {
+            p_order_id: orderId,
+            p_new_status: newStatus
+        }
+    );
     
         if (error) throw error;
     
@@ -472,57 +481,47 @@ footer {
       }
     }
     
-    async function deleteOrder(orderId,invoiceNumber) {
-      const confirmed = confirm(
-        "Are you sure you want to permanently delete order " +
-        invoiceNumber +
-        "?\n\nThis action cannot be undone."
-      );
+       async function deleteOrder(orderId,invoiceNumber) {
+        const confirmed = confirm(
+            "Are you sure you want to permanently delete order " +
+            invoiceNumber +
+            "?\n\nThis action cannot be undone."
+        );
     
-      if (!confirmed) return;
+        if (!confirmed) return;
     
-      message.textContent = "Deleting order...";
+        message.textContent = "Deleting order...";
     
-      try {
-        const { error } = await supabaseClient
-          .from("orders")
-          .delete()
-          .eq("id",orderId);
+        try {
+            // Cancel the order first so deducted stock is restored
+            const { error: stockError } = await supabaseClient.rpc(
+                "update_order_status_with_stock",
+                {
+                    p_order_id: orderId,
+                    p_new_status: "cancelled"
+                }
+            );
     
-        if (error) throw error;
+            if (stockError) throw stockError;
     
-        message.textContent = "Order " + invoiceNumber + " was deleted successfully.";
-        await loadOrders();
-      } catch(error) {
-        message.textContent = "Could not delete order: " + error.message;
-      }
+            // Now permanently delete the order
+            const { error } = await supabaseClient
+                .from("orders")
+                .delete()
+                .eq("id",orderId);
+    
+            if (error) throw error;
+    
+            message.textContent =
+                "Order " + invoiceNumber + " was deleted successfully.";
+    
+            await loadOrders();
+    
+        } catch(error) {
+            message.textContent =
+                "Could not delete order: " + error.message;
+        }
     }
-    
-    document.getElementById("loginForm").addEventListener("submit",async event => {
-      event.preventDefault();
-    
-      const button = document.getElementById("loginButton");
-      button.disabled = true;
-      button.textContent = "Signing in...";
-    
-      try {
-        const { error } = await supabaseClient.auth.signInWithPassword({
-          email:document.getElementById("email").value.trim(),
-          password:document.getElementById("password").value
-        });
-    
-        if (error) throw error;
-    
-        showOrders();
-        await loadOrders();
-    
-      } catch(error) {
-        document.getElementById("loginMessage").textContent = error.message;
-      } finally {
-        button.disabled = false;
-        button.textContent = "Sign In";
-      }
-    });
     
     document.getElementById("refreshButton").addEventListener("click",loadOrders);
     
