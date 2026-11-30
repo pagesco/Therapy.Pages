@@ -490,7 +490,8 @@ const button = document.querySelector('#checkoutForm button[type="submit"]');
         console.error("Checkout error:", error);
     
         alert(
-          "Sorry, we couldn't save your order. Please try again."
+          "Sorry, we couldn't save your order.\n\nError: " +
+          (error.message || JSON.stringify(error))
         );
     
         button.disabled = false;
