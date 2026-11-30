@@ -240,17 +240,6 @@
                 <option value="partial">Partially Paid</option>
               </select>
             </div>
-            <div class="field">
-              <label for="orderStatus">Order Status</label>
-              <select id="orderStatus">
-                <option value="pending">Pending</option>
-                <option value="confirmed">Confirmed</option>
-                <option value="processing">Processing</option>
-                <option value="ready">Ready</option>
-                <option value="delivered">Delivered</option>
-                <option value="cancelled">Cancelled</option>
-              </select>
-            </div>
             <div class="field full">
               <label for="orderNotes">Order Notes</label>
               <textarea id="orderNotes" placeholder="Add any special instructions or notes..."></textarea>
@@ -497,7 +486,7 @@
       p_customer_phone:document.getElementById("customerPhone").value.trim() || null,
       p_customer_email:document.getElementById("customerEmail").value.trim() || null,
       p_order_source:document.getElementById("orderSource").value,
-      p_order_status:document.getElementById("orderStatus").value,
+      p_order_status:"pending",
       p_payment_status:document.getElementById("paymentStatus").value,
       p_payment_method:document.getElementById("paymentMethod").value,
       p_delivery_fee:deliveryFee,
