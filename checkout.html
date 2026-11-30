@@ -491,8 +491,6 @@ const button = document.querySelector('#checkoutForm button[type="submit"]');
     const scotiaDetails = document.getElementById("scotiaDetails");
     const cibcDetails = document.getElementById("cibcDetails");
     
-     
-    bankChoice.addEventListener("change", function () {
       bankChoice.addEventListener("change", function () {
         scotiaDetails.hidden = this.value !== "Scotiabank";
         cibcDetails.hidden = this.value !== "CIBC";
