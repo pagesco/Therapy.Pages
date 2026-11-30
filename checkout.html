@@ -415,8 +415,7 @@ footer {
         reader.readAsDataURL(receiptFile);
       });
     
-      const button = document.querySelector("#checkoutForm button");
-    
+const button = document.querySelector('#checkoutForm button[type="submit"]');    
       button.disabled = true;
       button.textContent = "Placing Order...";
     
