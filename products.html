@@ -27,7 +27,21 @@ body {
   background:var(--cream);
 }
 button,input {font:inherit;}
-button {cursor:pointer;}
+button {
+  cursor:pointer;
+  background:var(--pink);
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  font-family:inherit;
+  font-size:12px;
+  transition:background 0.2s ease;
+}
+
+button:hover {
+  background:var(--deep-pink);
+}
 
 #loginScreen {
   min-height:100vh;
@@ -203,7 +217,7 @@ footer {text-align:center;color:var(--muted);font-size:11px;padding:25px;}
   .panel {padding:16px;}
   .welcome h2 {font-size:25px;}
 }
-</style>
+</>
 </head>
 
 <body>
@@ -264,6 +278,7 @@ footer {text-align:center;color:var(--muted);font-size:11px;padding:25px;}
               <th>Price</th>
               <th>Stock</th>
               <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="productsTable">
@@ -293,12 +308,12 @@ const loginMessage = document.getElementById("loginMessage");
 const dashboardMessage = document.getElementById("dashboardMessage");
 
 function showDashboard() {
-  loginScreen.style.display = "none";
-  dashboard.style.display = "block";
+  loginScreen..display = "none";
+  dashboard..display = "block";
 }
 
 function showLogin() {
-  dashboard.style.display = "none";
+  dashboard..display = "none";
   loginScreen.style.display = "flex";
 }
 
@@ -314,6 +329,62 @@ function toggleMenu() {
   document.getElementById("sidebar").classList.toggle("open");
   document.getElementById("sidebarOverlay").classList.toggle("show");
 }
+
+  async function editProduct(product) {
+    const newPrice = prompt(
+      "Enter the new price for " + product.name + ":",
+      product.price_jmd
+    );
+  
+    if (newPrice === null) return;
+  
+    const price = Number(newPrice);
+  
+    if (!Number.isFinite(price) || price <= 0) {
+      alert("Please enter a valid price.");
+      return;
+    }
+  
+    const updates = {
+      price_jmd: price
+    };
+  
+    if (product.track_inventory !== false) {
+      const newStock = prompt(
+        "Enter the new stock quantity:",
+        product.stock_quantity
+      );
+  
+      if (newStock === null) return;
+  
+      const stock = Number(newStock);
+  
+      if (!Number.isInteger(stock) || stock < 0) {
+        alert("Please enter a valid whole-number stock quantity.");
+        return;
+      }
+  
+      updates.stock_quantity = stock;
+    }
+  
+    try {
+      const { error } = await supabaseClient
+        .from("products")
+        .update(updates)
+        .eq("id", product.id);
+  
+      if (error) throw error;
+  
+      dashboardMessage.textContent =
+        product.name + " updated successfully!";
+  
+      await loadProducts();
+  
+    } catch (error) {
+      dashboardMessage.textContent =
+        "Could not update product: " + error.message;
+    }
+  }
 
 async function loadProducts() {
   const table = document.getElementById("productsTable");
@@ -332,7 +403,7 @@ async function loadProducts() {
     if (!products || !products.length) {
       const row = table.insertRow();
       const cell = row.insertCell();
-      cell.colSpan = 4;
+      cell.colSpan = 5;
       cell.className = "empty";
       cell.textContent = "No products found.";
     } else {
@@ -352,6 +423,15 @@ async function loadProducts() {
             : product.stock_quantity
         );
         addCell(product.is_active ? "Active" : "Inactive");
+        
+        const actionCell = row.insertCell();
+        const editButton = document.createElement("button");
+        
+        editButton.textContent = "Edit";
+        editButton.type = "button";
+        editButton.addEventListener("click", () => editProduct(product));
+        
+        actionCell.appendChild(editButton);
       });
     }
 
