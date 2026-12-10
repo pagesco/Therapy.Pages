@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -17,6 +16,7 @@
   --pale-pink: #fff0f6;
   --cream: #fffafc;
   --text: #49333e;
+  --muted: #927d85;
   --border: #f1d4e2;
 }
 
@@ -26,14 +26,17 @@
 
 body {
   margin: 0;
-  font-family: 'Playfair Display', serif;
+  font-family: 'Poppins', sans-serif;
   color: var(--text);
-  background: linear-gradient(135deg, #fff0f6, #ffe0ed, #fff7fa);
+  background: linear-gradient(135deg, #fff0f6, #ffe5ef, #fff7fa);
+  min-height: 100vh;
 }
+
+/* HEADER */
 
 header {
   background: var(--cream);
-  padding: 20px;
+  padding: 18px 20px;
   text-align: center;
   border-bottom: 1px solid var(--border);
 }
@@ -45,54 +48,99 @@ header a {
   font-size: 38px;
 }
 
+/* MAIN CONTAINER */
+
 .container {
-  max-width: 850px;
-  margin: 35px auto;
-  padding: 25px;
+  max-width: 1150px;
+  margin: 45px auto;
+  padding: 0 25px;
 }
 
-h1 {
+.page-heading {
   text-align: center;
-  color: var(--deep-pink);
+  margin-bottom: 35px;
 }
 
-.-card {
+.page-heading h1 {
+  color: var(--deep-pink);
+  font-family: 'Playfair Display', serif;
+  font-size: 34px;
+  margin: 0 0 8px;
+}
+
+.page-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* CHECKOUT GRID */
+
+.checkout-card {
   background: white;
-  padding: 25px;
+  padding: 30px;
   border-radius: 18px;
-  box-shadow: 0 5px 20px rgba(184, 50, 112, 0.08);
+  box-shadow: 0 8px 35px rgba(184, 50, 112, 0.08);
 }
 
-footer {
-  text-align: center;
-  padding: 25px;
-  color: var(--deep-pink);
+.checkout-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.85fr;
+  gap: 35px;
+  align-items: start;
 }
-  .checkout-card h2 {
+
+/* FORM SECTION */
+
+.checkout-main h2,
+.checkout-summary h2 {
+  font-family: 'Playfair Display', serif;
   color: var(--deep-pink);
+  font-size: 21px;
+  margin: 0 0 22px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  color: var(--deep-pink);
+  margin: 28px 0 15px;
+}
+
+.section-description {
+  color: var(--muted);
+  font-size: 12px;
+  margin: -7px 0 15px;
+  line-height: 1.7;
 }
 
 #checkoutForm {
-  margin-top: 20px;
+  margin-top: 15px;
 }
 
 #checkoutForm label {
   display: block;
-  margin: 16px 0 7px;
+  margin: 17px 0 7px;
+  font-size: 12px;
   font-weight: 500;
 }
 
-#checkoutForm input:not([type="radio"]) {
+#checkoutForm input:not([type="radio"]),
+#checkoutForm select {
   width: 100%;
-  padding: 13px;
+  padding: 13px 14px;
   border: 1px solid var(--border);
   border-radius: 9px;
   font-family: 'Poppins', sans-serif;
-  font-size: 14px;
+  font-size: 12px;
+  color: var(--text);
+  background: white;
   outline: none;
+  transition: 0.3s ease;
 }
 
-#checkoutForm input:focus {
+#checkoutForm input:focus,
+#checkoutForm select:focus {
   border-color: var(--pink);
   box-shadow: 0 0 0 3px rgba(231, 84, 145, 0.1);
 }
@@ -102,36 +150,257 @@ footer {
   margin-right: 8px;
 }
 
+/* DIVIDERS */
+
+.form-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 28px 0;
+}
+
+/* BANK DETAILS */
+
+.bank-details {
+  background: var(--pale-pink);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 15px;
+  margin-top: 12px;
+}
+
+.bank-details h4 {
+  color: var(--deep-pink);
+  font-family: 'Playfair Display', serif;
+  margin: 0 0 10px;
+  font-size: 15px;
+}
+
+.bank-details p {
+  font-size: 12px;
+  margin: 7px 0;
+  line-height: 1.6;
+}
+
+/* RECEIPT UPLOAD */
+
+.upload-box {
+  border: 1px dashed #e7a9c5;
+  border-radius: 12px;
+  padding: 20px;
+  background: #fff8fb;
+  text-align: center;
+  margin-top: 12px;
+}
+
+.upload-icon {
+  font-size: 27px;
+  margin-bottom: 8px;
+}
+
+.upload-box p {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 5px 0;
+}
+
+.upload-box input[type="file"] {
+  margin-top: 12px;
+  font-size: 11px;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+}
+
+/* BUTTON */
+
 #checkoutForm button {
   width: 100%;
   margin-top: 25px;
-  padding: 15px;
+  padding: 16px;
   border: none;
   border-radius: 30px;
   background: var(--pink);
   color: white;
   font-family: 'Playfair Display', serif;
-  font-size: 17px;
+  font-size: 16px;
   cursor: pointer;
   transition: 0.3s ease;
 }
 
 #checkoutForm button:hover {
   background: var(--deep-pink);
+  transform: translateY(-2px);
 }
 
-@media (max-width: 600px) {
+#checkoutForm button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ORDER SUMMARY SIDEBAR */
+
+.checkout-summary {
+  background: #fff5f9;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 23px;
+  position: sticky;
+  top: 25px;
+}
+
+.checkout-summary h2 {
+  margin-bottom: 20px;
+}
+
+.summary-subtitle {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: -13px;
+  margin-bottom: 20px;
+}
+
+#checkout-items {
+  margin-bottom: 20px;
+}
+
+.checkout-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.checkout-item strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+}
+
+.checkout-item p {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 5px 0;
+}
+
+.checkout-item small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.item-price {
+  white-space: nowrap;
+  color: var(--deep-pink);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0;
+  font-size: 12px;
+}
+
+.summary-row span:last-child {
+  text-align: right;
+}
+
+.summary-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 20px 0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--deep-pink);
+}
+
+.total-row span:last-child {
+  white-space: nowrap;
+}
+
+.summary-note {
+  background: white;
+  border-radius: 9px;
+  padding: 12px;
+  margin-top: 20px;
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.return-cart {
+  display: inline-block;
+  margin-top: 22px;
+  color: var(--deep-pink);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.return-cart:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 30px 15px;
+  color: var(--deep-pink);
+  font-family: 'Playfair Display', serif;
+  font-size: 13px;
+}
+
+/* MOBILE RESPONSIVENESS */
+
+@media (max-width: 750px) {
+
   .container {
-    padding: 15px;
-    margin: 20px auto;
+    padding: 0 15px;
+    margin: 25px auto;
   }
 
   .checkout-card {
     padding: 18px;
   }
+
+  .checkout-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* Summary appears above form on mobile */
+
+  .checkout-summary {
+    position: static;
+    order: -1;
+  }
+
+  .checkout-main {
+    order: 1;
+  }
+
+  .page-heading h1 {
+    font-size: 28px;
+  }
+
+  .checkout-summary,
+  .checkout-main {
+    width: 100%;
+  }
 }
+
 </style>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
@@ -142,360 +411,510 @@ footer {
 
 <main class="container">
 
-  <h1> ♡</h1>
-
-  <p style="text-align:center;">
-    You're one step closer to your new favourite coloring book!
-  </p>
+  <div class="page-heading">
+    <h1>♡</h1>
+    <p>You're one step closer to your new favourite coloring book!</p>
+  </div>
 
   <div class="checkout-card">
 
-    <h2>Your Order Summary ♡</h2>
-  
-    <div id="checkout-items"></div>
+    <div class="checkout-grid">
 
-    <h2 style="margin-top:30px;">Your Details ♡</h2>
+      <!-- LEFT SIDE: CUSTOMER INFORMATION -->
 
-    <form id="checkoutForm">
-    
-      <label for="checkoutCustomerName">Full Name</label>
-      <input
-        type="text"
-        id="checkoutCustomerName"
-        placeholder="Enter your full name"
-        required
-      >
-    
-      <label for="checkoutCustomerPhone">Phone Number</label>
-      <input
-        type="tel"
-        id="checkoutCustomerPhone"
-        placeholder="Enter your phone number"
-        required
-      >
-    
-      <label for="checkoutCustomerEmail">Email Address</label>
-      <input
-        type="email"
-        id="checkoutCustomerEmail"
-        placeholder="Enter your email address"
-        required
-      >
-    
-     
-      <h3>Payment Method</h3>
-      
-      <label for="bankChoice">Choose Your Bank:</label>
-      
-      <select id="bankChoice" name="paymentMethod" required
-        style="width:100%; padding:12px; margin:10px 0 15px; border:1px solid #e5cbd2; border-radius:8px;">
-        <option value="">Select a bank</option>
-        <option value="Scotiabank">Scotiabank</option>
-        <option value="CIBC">CIBC</option>
-      </select>
-      
-      <div id="scotiaDetails" hidden>
-        <h4>Scotiabank Details</h4>
-        <p>Account Name: Abbeygayle Haughton</p>
-        <p>Account Number: 000808136</p>
-        <p>Branch: 60145</p>
-        <p>Account Type: Saving</p>
-      </div>
-      
-      <div id="cibcDetails" hidden>
-        <h4>CIBC Details</h4>
-        <p>Account Name: Abbeygayle Haughton</p>
-        <p>Account Number: 1002381202</p>
-        <p>Branch: King Street</p>
-        <p>Account Type: Chequing</p>
-      </div>
-        
-      <div style="margin:20px 0;">
-        <h3>Proof of Payment</h3>
-      
-        <p>Please upload your bank transfer receipt or payment screenshot.</p>
-      
-        <label for="paymentReceipt">Upload Receipt:</label>
-      
-        <input
-          type="file"
-          id="paymentReceipt"
-          name="paymentReceipt"
-          accept="image/*,.pdf"
-          required
-          style="display:block; width:100%; margin-top:10px; padding:12px;"
-        >
-      
-        <p style="font-size:13px; color:#927d85;">
-          Accepted formats: Images or PDF.
+      <section class="checkout-main">
+
+        <h2>Your Details ♡</h2>
+
+        <form id="checkoutForm">
+
+          <label for="checkoutCustomerName">Full Name</label>
+          <input
+            type="text"
+            id="checkoutCustomerName"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            required
+          >
+
+          <label for="checkoutCustomerPhone">Phone Number</label>
+          <input
+            type="tel"
+            id="checkoutCustomerPhone"
+            placeholder="Enter your phone number"
+            autocomplete="tel"
+            required
+          >
+
+          <label for="checkoutCustomerEmail">Email Address</label>
+          <input
+            type="email"
+            id="checkoutCustomerEmail"
+            placeholder="Enter your email address"
+            autocomplete="email"
+            required
+          >
+
+          <hr class="form-divider">
+
+          <h3 class="section-title">Payment Method</h3>
+
+          <p class="section-description">
+            Select your preferred bank to view the payment details.
+          </p>
+
+          <label for="bankChoice">Choose Your Bank</label>
+
+          <select id="bankChoice" name="paymentMethod" required>
+            <option value="">Select a bank</option>
+            <option value="Scotiabank">Scotiabank</option>
+            <option value="CIBC">CIBC</option>
+          </select>
+
+          <div id="scotiaDetails" class="bank-details" hidden>
+            <h4>Scotiabank Details</h4>
+            <p>Account Name: Abbeygayle Haughton</p>
+            <p>Account Number: 000808136</p>
+            <p>Branch: 60145</p>
+            <p>Account Type: Savings</p>
+          </div>
+
+          <div id="cibcDetails" class="bank-details" hidden>
+            <h4>CIBC Details</h4>
+            <p>Account Name: Abbeygayle Haughton</p>
+            <p>Account Number: 1002381202</p>
+            <p>Branch: King Street</p>
+            <p>Account Type: Chequing</p>
+          </div>
+
+          <hr class="form-divider">
+
+          <h3 class="section-title">Proof of Payment</h3>
+
+          <p class="section-description">
+            Please upload your bank transfer receipt or payment screenshot.
+          </p>
+
+          <div class="upload-box">
+
+            <div class="upload-icon">♡</div>
+
+            <p><strong>Upload your payment receipt</strong></p>
+
+            <p>Choose an image or PDF of your transfer confirmation.</p>
+
+            <input
+              type="file"
+              id="paymentReceipt"
+              name="paymentReceipt"
+              accept="image/jpeg,image/png,image/webp,application/pdf"
+              required
+            >
+
+            <p>Accepted formats: JPG, PNG, WEBP or PDF. Maximum 5 MB.</p>
+
+          </div>
+
+          <button type="submit" class="btn">
+            Place Order ♡
+          </button>
+
+        </form>
+
+      </section>
+
+
+      <!-- RIGHT SIDE: ORDER SUMMARY -->
+
+      <aside class="checkout-summary">
+
+        <h2>Order Summary ♡</h2>
+
+        <p class="summary-subtitle">
+          Review your items before placing your order.
         </p>
-      </div>
-    
-      <button type="submit" class="btn">
-        Place Order
-      </button>
-    
-    </form>
-  
-    <div style="
-      border-top:1px solid var(--border);
-      margin-top:20px;
-      padding-top:15px;
-      display:flex;
-      justify-content:space-between;
-      font-size:20px;
-      font-weight:bold;
-    ">
-      <span>Total</span>
-      <span id="checkout-total">J$0</span>
-    </div>
-  
-    <div style="margin-top:25px;">
-      <a href="index.html#cart" style="color:var(--deep-pink);">
-        ← Return to Cart
-      </a>
+
+        <div id="checkout-items"></div>
+
+        <hr class="summary-divider">
+
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="checkout-subtotal">J$0</span>
+        </div>
+
+        <div class="summary-row">
+          <span>Delivery</span>
+          <span>To be arranged</span>
+        </div>
+
+        <hr class="summary-divider">
+
+        <div class="total-row">
+          <span>Total</span>
+          <span id="checkout-total">J$0</span>
+        </div>
+
+        <div class="summary-note">
+          ♡ Your order will be reviewed after your payment receipt is submitted.
+          We will contact you regarding confirmation and delivery arrangements.
+        </div>
+
+        <a href="index.html#cart" class="return-cart">
+          ← Return to Cart
+        </a>
+
+      </aside>
+
     </div>
 
-  </main>
+  </div>
+
+</main>
 
 <footer>
   Heal | Grow | Thrive ♡
 </footer>
 
-  <script>
 
-  const cart = JSON.parse(
-     localStorage.getItem("therapyPagesCart") || "[]"
-  );
-    
-    const BUSINESS_NAME = "Therapy Pages";
+<script>
 
-    const SUPABASE_URL = "https://yvtkfclkxfurbadpssab.supabase.co";
-    
-    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cg-I94f1E7lJYQgsHYTyqw_Cmq-Xvja";
-    
-    const supabaseClient = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_PUBLISHABLE_KEY
-  );
-  
-  function formatPrice(amount) {
-    return "J$" + Number(amount).toLocaleString("en-JM");
+// CART
+
+const cart = JSON.parse(
+  localStorage.getItem("therapyPagesCart") || "[]"
+);
+
+const BUSINESS_NAME = "Therapy Pages";
+
+const SUPABASE_URL = "https://yvtkfclkxfurbadpssab.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_cg-I94f1E7lJYQgsHYTyqw_Cmq-Xvja";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_PUBLISHABLE_KEY
+);
+
+
+// PRICE FORMATTING
+
+function formatPrice(amount) {
+  return "J$" + Number(amount).toLocaleString("en-JM");
+}
+
+
+// RENDER ORDER SUMMARY
+
+function renderCheckout() {
+
+  const container = document.getElementById("checkout-items");
+  const totalElement = document.getElementById("checkout-total");
+  const subtotalElement = document.getElementById("checkout-subtotal");
+
+  if (!cart.length) {
+
+    container.textContent = "";
+
+    const message = document.createElement("p");
+    message.textContent = "Your cart is empty. ♡";
+    message.style.fontSize = "12px";
+
+    container.appendChild(message);
+
+    totalElement.textContent = "J$0";
+    subtotalElement.textContent = "J$0";
+
+    return;
   }
-  
-  function renderCheckout() {
-  
-    const container = document.getElementById("checkout-items");
-    const totalElement = document.getElementById("checkout-total");
-  
-    if (!cart.length) {
-      container.innerHTML = `
-        <p>Your cart is empty. 💗</p>
-        <a href="index.html#cart" style="color:var(--deep-pink);">
-          Return to shopping
-        </a>
-      `;
-  
-      totalElement.textContent = "J$0";
+
+  let total = 0;
+
+  container.replaceChildren();
+
+  cart.forEach(item => {
+
+    const subtotal = Number(item.price) * Number(item.quantity);
+
+    total += subtotal;
+
+    const itemElement = document.createElement("div");
+    itemElement.className = "checkout-item";
+
+    const details = document.createElement("div");
+
+    const name = document.createElement("strong");
+    name.textContent = item.name;
+
+    const quantity = document.createElement("p");
+    quantity.textContent = "Quantity: " + item.quantity;
+
+    const price = document.createElement("small");
+    price.textContent = formatPrice(item.price) + " each";
+
+    details.append(name, quantity, price);
+
+    const itemTotal = document.createElement("strong");
+    itemTotal.className = "item-price";
+    itemTotal.textContent = formatPrice(subtotal);
+
+    itemElement.append(details, itemTotal);
+
+    container.appendChild(itemElement);
+
+  });
+
+  subtotalElement.textContent = formatPrice(total);
+  totalElement.textContent = formatPrice(total);
+
+}
+
+renderCheckout();
+
+
+// CHECKOUT FORM SUBMISSION
+
+document.getElementById("checkoutForm").addEventListener(
+  "submit",
+  async function(event) {
+
+    event.preventDefault();
+
+    if (cart.length === 0) {
+      alert("Your cart is empty. Please add a book first.");
       return;
     }
-  
-    let total = 0;
-  
-    container.innerHTML = "";
-  
-    cart.forEach(item => {
-  
-      const subtotal = Number(item.price) * Number(item.quantity);
-      total += subtotal;
-  
-      const itemElement = document.createElement("div");
-  
-      itemElement.style.cssText = `
-        display:flex;
-        justify-content:space-between;
-        gap:15px;
-        padding:15px 0;
-        border-bottom:1px solid var(--border);
-      `;
-  
-      itemElement.innerHTML = `
-        <div>
-          <strong>${item.name}</strong>
-          <p style="margin:5px 0;color:#927d85;">
-            Quantity: ${item.quantity}
-          </p>
-          <small>${formatPrice(item.price)} each</small>
-        </div>
-  
-        <strong>${formatPrice(subtotal)}</strong>
-      `;
-  
-      container.appendChild(itemElement);
-  
-    });
-  
-    totalElement.textContent = formatPrice(total);
-  
-  }
-  
-  renderCheckout();
 
-    document.getElementById("checkoutForm").addEventListener("submit", async function(event) {
+    const customerName = document.getElementById(
+      "checkoutCustomerName"
+    ).value.trim();
 
-      event.preventDefault();
-    
-      if (cart.length === 0) {
-        alert("Your cart is empty. Please add a book first.");
-        return;
-      }
-    
-      const customerName = document.getElementById("checkoutCustomerName").value.trim();
-      const customerPhone = document.getElementById("checkoutCustomerPhone").value.trim();
-      const customerEmail = document.getElementById("checkoutCustomerEmail").value.trim();
-      const paymentChoice = document.getElementById("bankChoice");
+    const customerPhone = document.getElementById(
+      "checkoutCustomerPhone"
+    ).value.trim();
 
-      if (!paymentChoice || !paymentChoice.value) {
-        alert("Please select a bank.");
-        return;
-      }
+    const customerEmail = document.getElementById(
+      "checkoutCustomerEmail"
+    ).value.trim();
 
-      const orderItems = cart.map(item => ({
-        product_name: item.name,
-        quantity: item.quantity
-      }));
+    const paymentChoice = document.getElementById("bankChoice");
 
-      const receiptFile = document.getElementById("paymentReceipt").files[0];
-      
-      if (!receiptFile) {
-        alert("Please upload your proof of payment.");
-        return;
-      }
-      
-      const allowedTypes = [
-        "image/jpeg",
-        "image/png",
-        "image/webp",
-        "application/pdf"
-      ];
-      
-      if (!allowedTypes.includes(receiptFile.type)) {
-        alert("Please upload a JPG, PNG, WEBP or PDF receipt.");
-        return;
-      }
-      
-      if (receiptFile.size > 5 * 1024 * 1024) {
-        alert("Your receipt must be 5 MB or smaller.");
-        return;
-      }
-      
+    if (!paymentChoice.value) {
+      alert("Please select a bank.");
+      return;
+    }
+
+    const orderItems = cart.map(item => ({
+      product_name: item.name,
+      quantity: item.quantity
+    }));
+
+    const receiptFile = document.getElementById(
+      "paymentReceipt"
+    ).files[0];
+
+    if (!receiptFile) {
+      alert("Please upload your proof of payment.");
+      return;
+    }
+
+    const allowedTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/webp",
+      "application/pdf"
+    ];
+
+    if (!allowedTypes.includes(receiptFile.type)) {
+      alert("Please upload a JPG, PNG, WEBP or PDF receipt.");
+      return;
+    }
+
+    if (receiptFile.size > 5 * 1024 * 1024) {
+      alert("Your receipt must be 5 MB or smaller.");
+      return;
+    }
+
+    const button = document.querySelector(
+      '#checkoutForm button[type="submit"]'
+    );
+
+    button.disabled = true;
+    button.textContent = "Placing Order...";
+
+    try {
+
       const receiptBase64 = await new Promise((resolve, reject) => {
+
         const reader = new FileReader();
-      
+
         reader.onload = () => {
           resolve(reader.result.split(",")[1]);
         };
-      
-        reader.onerror = () => reject(new Error("Could not read receipt."));
-      
-        reader.readAsDataURL(receiptFile);
-      });
-    
-const button = document.querySelector('#checkoutForm button[type="submit"]');    
-      button.disabled = true;
-      button.textContent = "Placing Order...";
-    
-      try {
-    
-        const { data, error } = await supabaseClient.rpc(
-          "create_website_order",
-          {
-            p_customer_name: customerName,
-            p_customer_phone: customerPhone,
-            p_customer_email: customerEmail,
-            p_payment_method: paymentChoice.value,
-            p_items: orderItems
-          }
-        );
-    
-        if (error) throw error;
-    
-        if (!data || !data.length) {
-          throw new Error("The order was not confirmed.");
-        }
-    
-       const orderId = data[0].order_id;
-       const invoiceNumber = data[0].invoice_number;
-       const receiptToken = data[0].receipt_token;
-    
-        let emailMessage = "Your order has been saved.";
-    
-        try {
-          const { data: emailData, error: emailError } =
-            await supabaseClient.functions.invoke("smart-api", {
-              body: {
-                order_id: orderId,
-                receipt_token: receiptToken,
-                receipt: {
-                  file_name: receiptFile.name,
-                  content_type: receiptFile.type,
-                  file_data: receiptBase64
-                }
-              }
-            });
-    
-          if (emailError || !emailData?.success) {
-            console.error("Email notification error:", emailError || emailData);
-            emailMessage = "Your order is saved. We will follow up regarding your confirmation email.";
-          } else {
-            emailMessage = "Your order confirmation email has been processed.";
-          }
-    
-        } catch (emailError) {
-          console.error("Email sending failed:", emailError);
-          emailMessage = "We will send your confirmation email shortly.";
-        }
-    
-        localStorage.removeItem("therapyPagesCart");
-    
-        document.querySelector(".checkout-card").innerHTML = `
-          <div style="text-align:center; padding:25px 10px;">
-            <h2>Thank You for Your Order! ♡</h2>
-            <p>Your order has been placed successfully.</p>
-            <h3>Invoice: ${invoiceNumber}</h3>
-            <p>${emailMessage}</p>
-            <p>We will contact you shortly to arrange the next steps.</p>
-            <a href="index.html" style="color:var(--deep-pink);">
-              Continue Shopping
-            </a>
-          </div>
-        `;
-    
-      } catch (error) {
-    
-        console.error("Checkout error:", error);
-    
-        alert(
-          "Sorry, we couldn't save your order.\n\nError: " +
-          (error.message || JSON.stringify(error))
-        );
-    
-        button.disabled = false;
-        button.textContent = "Place Order";
-    
-      }
-    
-    });
 
-    const bankChoice = document.getElementById("bankChoice");
-    const scotiaDetails = document.getElementById("scotiaDetails");
-    const cibcDetails = document.getElementById("cibcDetails");
-    
-      bankChoice.addEventListener("change", function () {
-        scotiaDetails.hidden = this.value !== "Scotiabank";
-        cibcDetails.hidden = this.value !== "CIBC";
+        reader.onerror = () => {
+          reject(new Error("Could not read receipt."));
+        };
+
+        reader.readAsDataURL(receiptFile);
+
       });
-  </script>
+
+
+      // SAVE ORDER TO SUPABASE
+
+      const { data, error } = await supabaseClient.rpc(
+        "create_website_order",
+        {
+          p_customer_name: customerName,
+          p_customer_phone: customerPhone,
+          p_customer_email: customerEmail,
+          p_payment_method: paymentChoice.value,
+          p_items: orderItems
+        }
+      );
+
+      if (error) throw error;
+
+      if (!data || !data.length) {
+        throw new Error("The order was not confirmed.");
+      }
+
+      const orderId = data[0].order_id;
+      const invoiceNumber = data[0].invoice_number;
+      const receiptToken = data[0].receipt_token;
+
+      let emailMessage = "Your order has been saved.";
+
+
+      // SEND RECEIPT AND PROCESS EMAIL
+
+      try {
+
+        const { data: emailData, error: emailError } =
+          await supabaseClient.functions.invoke("smart-api", {
+
+            body: {
+              order_id: orderId,
+              receipt_token: receiptToken,
+
+              receipt: {
+                file_name: receiptFile.name,
+                content_type: receiptFile.type,
+                file_data: receiptBase64
+              }
+            }
+
+          });
+
+        if (emailError || !emailData?.success) {
+
+          console.error(
+            "Email notification error:",
+            emailError || emailData
+          );
+
+          emailMessage =
+            "Your order is saved. We will follow up regarding your confirmation email.";
+
+        } else {
+
+          emailMessage =
+            "Your order confirmation email has been processed.";
+
+        }
+
+      } catch (emailError) {
+
+        console.error("Email sending failed:", emailError);
+
+        emailMessage =
+          "We will send your confirmation email shortly.";
+
+      }
+
+
+      // CLEAR CART
+
+      localStorage.removeItem("therapyPagesCart");
+
+
+      // SUCCESS MESSAGE
+
+      const checkoutCard = document.querySelector(".checkout-card");
+
+      const success = document.createElement("div");
+      success.style.cssText =
+        "text-align:center;padding:45px 15px;";
+
+      const heading = document.createElement("h2");
+      heading.textContent = "Thank You for Your Order! ♡";
+      heading.style.color = "var(--deep-pink)";
+
+      const message = document.createElement("p");
+      message.textContent = "Your order has been placed successfully.";
+
+      const invoice = document.createElement("h3");
+      invoice.textContent = "Invoice: " + invoiceNumber;
+
+      const email = document.createElement("p");
+      email.textContent = emailMessage;
+
+      const contact = document.createElement("p");
+      contact.textContent =
+        "We will contact you shortly to arrange the next steps.";
+
+      const link = document.createElement("a");
+      link.href = "index.html";
+      link.textContent = "Continue Shopping";
+      link.style.color = "var(--deep-pink)";
+
+      success.append(
+        heading,
+        message,
+        invoice,
+        email,
+        contact,
+        link
+      );
+
+      checkoutCard.replaceChildren(success);
+
+    } catch (error) {
+
+      console.error("Checkout error:", error);
+
+      alert(
+        "Sorry, we couldn't save your order.\n\nError: " +
+        (error.message || JSON.stringify(error))
+      );
+
+      button.disabled = false;
+      button.textContent = "Place Order ♡";
+
+    }
+
+  }
+);
+
+
+// BANK SELECTION
+
+const bankChoice = document.getElementById("bankChoice");
+
+const scotiaDetails = document.getElementById("scotiaDetails");
+
+const cibcDetails = document.getElementById("cibcDetails");
+
+bankChoice.addEventListener("change", function() {
+
+  scotiaDetails.hidden = this.value !== "Scotiabank";
+
+  cibcDetails.hidden = this.value !== "CIBC";
+
+});
+
+</script>
 
 </body>
 </html>
